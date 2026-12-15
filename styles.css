@@ -1253,3 +1253,4 @@ html[data-mode="light"] .file-card { background: #fff; }
 .home-tagline .drift-logo { width: 14px; height: 14px; }
 .home-tagline b { color: var(--muted); font-weight: 600; }
 .home-tagline .tl-sep { opacity: 0.6; }
+.btn-ghost.danger { color: #ff8a8a; border-color: rgba(255, 107, 122, 0.3); } .btn-ghost.danger:hover { background: rgba(255, 107, 122, 0.1); border-color: rgba(255, 107, 122, 0.55); }

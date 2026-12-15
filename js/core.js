@@ -99,9 +99,25 @@ window.Drift = window.Drift || {};
     }
   };
   D.store = read() || { profiles: [], current: null };
+
+  /** Delete everything Drift has stored in this browser, then start fresh. */
+  D.wipeAll = () => {
+    wiped = true;
+    ["drift.v1", "drift.model", "drift.kilo", "drift.models2"].forEach((k) => localStorage.removeItem(k));
+    Object.keys(localStorage).filter((k) => k.startsWith("drift.")).forEach((k) => localStorage.removeItem(k));
+    try { sessionStorage.removeItem("drift.searchcache"); } catch {}
+    const done = () => location.reload();
+    try { const r = indexedDB.deleteDatabase("drift"); r.onsuccess = r.onerror = r.onblocked = done; setTimeout(done, 1500); } catch { done(); }
+  };
+  /* If Drift's data disappears while the page is open (cleared in DevTools or the browser's settings),
+     stop saving: otherwise the copy still in memory would write everything straight back. */
+  let saved = localStorage.getItem(KEY) !== null, wiped = false;
   D.save = () => {
+    if (wiped) return;
+    if (saved && localStorage.getItem(KEY) === null) { wiped = true; return; }
     try {
       localStorage.setItem(KEY, JSON.stringify(D.store));
+      saved = true;
     } catch (e) {
       console.warn("Drift: couldn't save", e);
     }

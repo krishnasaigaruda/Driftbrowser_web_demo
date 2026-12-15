@@ -262,6 +262,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn-ghost" data-act="replay">${icon("regen")} Replay setup</button>
             <button class="btn-ghost" data-act="export">${icon("upload")} Export profile</button>
+            <button class="btn-ghost danger" data-act="wipe">${icon("trash")} Delete all Drift data</button>
             <button class="btn-ghost" data-act="import">${icon("upload")} Import profile</button>
             <button class="btn-ghost btn-danger" data-act="reset">${icon("trash")} Reset everything</button>
             <input type="file" accept=".json,application/json" hidden data-importfile>
@@ -345,6 +346,12 @@
           if (!D.openCloaked(d.act === "openblob" ? "blob" : "blank")) D.toast("Pop-up blocked — allow pop-ups for this page.", "shield");
           return;
         case "replay": return D.onboarding.start({ replay: true });
+        case "wipe":
+          return D.modal({
+            title: "Delete all Drift data?",
+            body: "This deletes every profile, chat, bookmark, shortcut, open tab, setting and wallpaper Drift has saved in this browser. It can't be undone. Drift will restart at setup.",
+            actions: [{ label: "Cancel" }, { label: "Delete everything", primary: true, onClick: D.wipeAll }],
+          });
         case "export": {
           const blob = new Blob([JSON.stringify(D.profile(), null, 2)], { type: "application/json" });
           const a = document.createElement("a");
