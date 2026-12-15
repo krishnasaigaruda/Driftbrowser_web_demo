@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="drift" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drift</title>
+  <link id="favicon" rel="icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div id="bg-image"></div>
+  <video id="bg-video" muted loop autoplay playsinline hidden></video>
+  <div id="bg-dim"></div>
+  <div id="bg-aurora"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div id="bg-shade"></div>
+
+  <!-- Onboarding -->
+  <div id="onboarding" hidden></div>
+
+  <!-- Browser -->
+  <div id="browser" hidden>
+    <div id="tabstrip">
+      <div class="brand-mini"><span class="brand-logo"></span>Drift</div>
+      <div id="tabs"></div>
+      <button class="icon-btn" id="new-tab" title="New tab (Alt+T)"></button>
+    </div>
+    <div id="toolbar">
+      <button class="icon-btn" id="back" title="Back"></button>
+      <button class="icon-btn" id="fwd" title="Forward"></button>
+      <button class="icon-btn" id="reload" title="Reload"></button>
+      <button class="icon-btn" id="home-btn" title="Home"></button>
+      <form id="omnibox">
+        <span id="omni-icon"></span>
+        <input id="omni" autocomplete="off" spellcheck="false" placeholder="Search or enter address" />
+        <button type="button" class="omni-act" id="omni-ext" title="Open outside Drift"></button>
+        <button type="button" class="omni-act" id="omni-star" title="Bookmark this page (Alt+D)"></button>
+      </form>
+      <button class="icon-btn" id="cloak-btn" title="Open Drift in a cloaked tab"></button>
+      <button id="profile-btn" title="Profile"></button>
+      <button class="icon-btn" id="menu-btn" title="Menu"></button>
+    </div>
+    <div id="bookmarks-bar"></div>
+    <div id="viewport">
+      <div id="home"></div>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/browser.js"></script>
+</body>
+</html>
