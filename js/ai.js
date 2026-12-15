@@ -372,8 +372,7 @@
   async function send(textArg) {
     const ta = root && $("textarea", root);
     let text = (textArg ?? ta?.value ?? "").trim();
-    let imageMode = state.image;
-    if (/^\/image\s+/i.test(text)) { imageMode = true; text = text.replace(/^\/image\s+/i, ""); }
+    const imageMode = false; // image making was removed: it didn't work reliably
     if (!text && !state.attachments.length) return;
     if (state.streaming) return;
     const chat = ensureChat(text);
@@ -586,7 +585,6 @@
                   .map((s) => `<button data-suggest="${esc(s)}">${esc(s)}</button>`).join("")}</div>
                 <div class="create-title">What do you want to create?</div>
                 <div class="create-grid">
-                  <button class="create-card" data-create="image"><div class="ic">${icon("image")}</div><b>Image</b><span>Generate pictures</span></button>
                   <button class="create-card" data-create="code"><div class="ic">${icon("code")}</div><b>Code</b><span>Build and debug</span></button>
                   <button class="create-card" data-create="write"><div class="ic">${icon("pen")}</div><b>Writing</b><span>Essays and stories</span></button>
                   <button class="create-card" data-create="learn"><div class="ic">${icon("book")}</div><b>Learn</b><span>Explain anything</span></button>
@@ -703,7 +701,6 @@
         case "tools":
           return D.dropdown(t, [
             { label: "Web search", icon: "globe", checked: state.web, onClick: () => { state.web = !state.web; render(); } },
-            { label: "Create image", icon: "image", checked: state.image, onClick: () => { state.image = !state.image; render(); } },
             { sep: true },
             { label: "Clear this chat", icon: "trash", onClick: () => { const c = activeChat(); if (c) { c.messages = []; D.save(); render(); } } },
           ]);

@@ -541,7 +541,6 @@
         <button class="chip-btn" data-vt="news">${icon("news")} News</button>
         <span class="filters-sep"></span>
         <button class="chip-btn" data-q="ai">${icon("sparkles")} Ask AI</button>
-        <button class="chip-btn" data-q="image">${icon("wand")} Make an image</button>
       </div>
       <div class="section-label">${icon("compass")} Shortcuts</div>
       <div class="shortcuts"></div>
@@ -566,9 +565,9 @@
     $$("[data-q]", view).forEach((b) => (b.onclick = () => {
       const k = b.dataset.q;
       const q = input.value.trim();
-      if (k === "ai" || k === "image") {
+      if (k === "ai") {
         nav({ type: "home", view: "ai" });
-        if (q) setTimeout(() => (k === "ai" ? D.ai.ask(q) : D.ai.ask("/image " + q)), 30);
+        if (q) setTimeout(() => D.ai.ask(q), 30);
         return;
       }
     }));

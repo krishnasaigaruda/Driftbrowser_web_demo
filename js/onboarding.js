@@ -31,7 +31,7 @@
   /* ---------------- What's new ---------------- */
   D.WHATS_NEW = [
     { icon: "search", t: "Drift Search", d: "Web, images, videos and news in Drift's own UI, with instant answers and an AI overview. No keys." },
-    { icon: "sparkles", t: "Drift AI", d: "Real models — GPT, Grok, DeepSeek, Kimi, Mistral and more — with chats, Think, Deep research and image creation." },
+    { icon: "sparkles", t: "Drift AI", d: "Free real models — NVIDIA Nemotron, Z.ai GLM, Meta Muse and more — with chats, file attachments, Think and Deep research." },
     { icon: "layers", t: "Real tabs", d: "Open sites in Drift tabs with back, forward and reload — or pop them out." },
     { icon: "palette", t: "Make it yours", d: "6 themes, light/dark, cursor-reactive Waves, and image or video wallpapers." },
     { icon: "users", t: "Profiles", d: "Everyone gets their own chats, shortcuts and settings." },
